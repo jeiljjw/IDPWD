@@ -36,6 +36,36 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Left Banner Ad */
+.left-banner-ad {
+    position: fixed;
+    top: 20%;
+    left: 20px;
+    width: 160px;
+    height: 600px;
+    z-index: 999;
+    background: transparent;
+}
+
+.left-banner-ad .kakao_ad_area {
+    display: block !important;
+}
+
+/* Right Banner Ad */
+.right-banner-ad {
+    position: fixed;
+    top: 20%;
+    right: 20px;
+    width: 160px;
+    height: 600px;
+    z-index: 999;
+    background: transparent;
+}
+
+.right-banner-ad .kakao_ad_area {
+    display: block !important;
+}
+
 /* Navbar Styles */
 .navbar {
     width: 100%;
@@ -552,6 +582,11 @@ body {
 
 /* Responsive Styles */
 @media (max-width: 768px) {
+    .left-banner-ad,
+    .right-banner-ad {
+        display: none;
+    }
+
     .navbar {
         padding: 0 20px;
     }
@@ -663,6 +698,11 @@ body {
 }
 
 @media (max-width: 480px) {
+    .left-banner-ad,
+    .right-banner-ad {
+        display: none;
+    }
+
     .hero {
         padding: 30px 15px;
     }
