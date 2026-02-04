@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID/비밀번호 생성기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🔐 SecureGen</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active nav-link-item">HOME</a></li>
+            <li><a href="#id-generator" data-i18n="nav_id_gen">ID 생성기</a></li>
+            <li><a href="#password-generator" data-i18n="nav_pwd_gen">비밀번호 생성기</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button id="themeToggle" class="theme-btn" title="Dark Mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="ko">🇰🇷 한국어</option>
+                    <option value="en">🇺🇸 English</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">안전한 ID와 비밀번호를 생성하세요</h1>
+            <p data-i18n="hero_subtitle">강력한 보안으로 계정을 보호하세요</p>
+            <div class="hero-buttons">
+                <a href="#id-generator" class="btn btn-primary" data-i18n="hero_btn_id">ID 생성하기</a>
+                <a href="#password-generator" class="btn btn-secondary" data-i18n="hero_btn_pwd">비밀번호 생성하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ID Generator Section -->
+    <section id="id-generator" class="generator-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">👤</span>
+                <h2 data-i18n="id_gen_title">ID 생성기</h2>
+                <p data-i18n="id_gen_desc">안전하고 고유한 ID를 생성하세요</p>
+            </div>
+            
+            <div class="section">
+                <div class="options">
+                    <label>
+                        <input type="checkbox" id="includeNumber" checked> <span data-i18n="opt_number">숫자 포함</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="includeSpecial" checked> <span data-i18n="opt_special">특수문자 포함</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="uppercase" checked> <span data-i18n="opt_uppercase">대문자 포함</span>
+                    </label>
+                </div>
+                <div class="input-group">
+                    <label><span data-i18n="id_length">ID 길이:</span></label>
+                    <input type="number" id="idLength" min="4" max="20" value="10">
+                </div>
+                <button id="generateId" class="btn-generate" data-i18n="btn_generate_id">ID 생성</button>
+                <div class="result">
+                    <input type="text" id="idResult" readonly data-i18n-placeholder="placeholder_id" placeholder="생성된 ID">
+                    <button class="copy-btn" onclick="copyToClipboard('idResult')" data-i18n="btn_copy">복사</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Password Generator Section -->
+    <section id="password-generator" class="generator-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-icon">🔒</span>
+                <h2 data-i18n="pwd_gen_title">비밀번호 생성기</h2>
+                <p data-i18n="pwd_gen_desc">강력하고 안전한 비밀번호를 생성하세요</p>
+            </div>
+            
+            <div class="section">
+                <div class="options">
+                    <label>
+                        <input type="checkbox" id="pwdIncludeNumber" checked> <span data-i18n="opt_pwd_number">숫자 포함 (0-9)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="pwdIncludeLower" checked> <span data-i18n="opt_pwd_lower">소문자 포함 (a-z)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="pwdIncludeUpper" checked> <span data-i18n="opt_pwd_upper">대문자 포함 (A-Z)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="pwdIncludeSpecial" checked> <span data-i18n="opt_pwd_special">특수문자 포함</span>
+                    </label>
+                </div>
+                <div class="input-group">
+                    <label><span data-i18n="pwd_length">비밀번호 길이:</span></label>
+                    <input type="range" id="pwdLengthRange" min="8" max="50" value="16">
+                    <span id="pwdLengthDisplay">16</span>
+                </div>
+                <button id="generatePwd" class="btn-generate" data-i18n="btn_generate_pwd">비밀번호 생성</button>
+                <div class="result">
+                    <input type="text" id="pwdResult" readonly data-i18n-placeholder="placeholder_pwd" placeholder="생성된 비밀번호">
+                    <button class="copy-btn" onclick="copyToClipboard('pwdResult')" data-i18n="btn_copy">복사</button>
+                </div>
+                
+                <!-- 비밀번호 강도 표시 -->
+                <div class="strength-container">
+                    <label data-i18n="strength_label">비밀번호 강도:</label>
+                    <div class="strength-bar">
+                        <div id="strengthFill" class="strength-fill"></div>
+                    </div>
+                    <span id="strengthText"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🔐 SecureGen</h4>
+                <p data-i18n="footer_desc">안전한 ID와 비밀번호를 생성하는 데 도움을 드립니다.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer_quicklinks">빠른 링크</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer_id_gen">ID 생성</a></li>
+                    <li><a href="#" data-i18n="footer_pwd_gen">비밀번호 생성</a></li>
+                    <li><a href="#" data-i18n="footer_strength">강도 확인</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer_resources">참고 사항</h4>
+                <ul>
+                    <li><a href="#" data-i18n="footer_privacy">개인정보처리방침</a></li>
+                    <li><a href="#" data-i18n="footer_terms">이용약관</a></li>
+                    <li><a href="#" data-i18n="footer_contact">문의하기</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SecureGen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
