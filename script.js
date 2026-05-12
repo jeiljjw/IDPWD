@@ -6,6 +6,27 @@ const CHARS = {
     special: '!@#$%^&*()_+-=[]{}|;:,.<>?'
 };
 
+function ensureStylesheetLoaded() {
+    const existing = document.querySelector('link[data-main-stylesheet]');
+    if (!existing) return;
+
+    // Heuristic: our CSS sets body padding-top to 80px (navbar height).
+    const paddingTop = getComputedStyle(document.body).paddingTop;
+    const looksUnstyled = paddingTop !== '80px';
+    if (!looksUnstyled) return;
+
+    const bustedHref = `style.css?cb=${Date.now()}`;
+    if (existing.getAttribute('href') === bustedHref) return;
+
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = bustedHref;
+    link.setAttribute('data-main-stylesheet', '1');
+
+    // Keep the original link; add a new one to override if the first was cached incorrectly.
+    document.head.appendChild(link);
+}
+
 // 다국어 지원
 const translations = {
     ko: {
@@ -336,6 +357,9 @@ function updateActiveNav() {
 
 // 초기화
 document.addEventListener('DOMContentLoaded', function() {
+    // 캐시/프록시 등으로 CSS가 잘못 로드되는 경우를 자동 복구
+    ensureStylesheetLoaded();
+
     // 다국어 적용
     applyTranslations(currentLang);
     
